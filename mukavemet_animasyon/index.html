@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukavemet Animasyonları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass">
+            <h2>Mukavemet Kontrol</h2>
+            <div class="control-group">
+                <label for="material-select">Malzeme (Sınır Değerleri Dahil)</label>
+                <select id="material-select">
+                    <option value="steel">Çelik (Akma: 250 MPa)</option>
+                    <option value="aluminum">Alüminyum (Akma: 95 MPa)</option>
+                    <option value="custom">Özel (Akma: 500 MPa)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>Elastisite Modülü (E): <span id="e-value">200</span> GPa</label>
+                <input type="range" id="e-slider" min="10" max="300" value="200" step="1">
+            </div>
+
+            <div class="control-group">
+                <label>Poisson Oranı (ν): <span id="poi-value">0.3</span></label>
+                <input type="range" id="poi-slider" min="0" max="0.5" value="0.3" step="0.01">
+            </div>
+
+            <div class="info-box glass-inner">
+                <strong>Kayma Modülü (G):</strong>
+                <p><span id="g-value">76.92</span> GPa</p>
+                <small>E = 2G(1+ν)</small>
+            </div>
+
+            <hr>
+
+            <div class="control-group">
+                <label>Silindir Uzunluğu (L): <span id="l-value">6</span> m</label>
+                <input type="range" id="l-slider" min="1" max="10" value="6" step="0.1">
+            </div>
+
+            <div class="control-group">
+                <label>Çap (d): <span id="d-value">114</span> mm</label>
+                <input type="range" id="d-slider" min="10" max="300" value="114" step="1">
+            </div>
+
+            <hr>
+
+            <div class="control-group param-group">
+                <label>Eksenel Kuvvet (F): <span id="f-value">0</span> kN</label>
+                <input type="range" id="f-slider" min="-3000" max="3000" value="0" step="10">
+                <small id="sigma-info">Eksenel Gerilme (σ): 0 MPa</small>
+            </div>
+
+            <div class="control-group param-group">
+                <label>Tork (T): <span id="t-value">0</span> kN·m</label>
+                <input type="range" id="t-slider" min="0" max="50" value="0" step="0.1">
+                <small id="tau-info">Maks. Kayma Gerilmesi (τ): 0 MPa</small>
+            </div>
+
+            <button id="scenario-1-btn" class="btn primary-btn">Problem 1 Yükle (Daha Güvenli Malzeme)</button>
+            <div id="warning-box" class="warning-box hidden">
+                ⚠️ DİKKAT: Akma Sınırı Aşıldı!<br><small>Malzeme elastik bölgesinden çıkarak kalıcı şekil değişimine (plastik) geçiş yaptı veya kırıldı.</small>
+            </div>
+        </aside>
+        
+        <main class="canvases">
+            <div class="canvas-container glass">
+                <h3>Çekme / Basma</h3>
+                <div id="canvas-tension"></div>
+                <div class="overlay-info" id="tension-info">
+                    <p>Uzama (ΔL): <span id="delta-l">0</span> mm</p>
+                    <p>Yanal Şekil Değiştirme (%): <span id="lateral-strain">0</span></p>
+                </div>
+            </div>
+            <div class="canvas-container glass">
+                <h3>Burulma</h3>
+                <div id="canvas-torsion"></div>
+                <div class="overlay-info" id="torsion-info">
+                    <p>Burulma Açısı (θ): <span id="theta">0</span> °</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
